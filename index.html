@@ -80,10 +80,95 @@
       <p id="phobbies">Your hobbies will appear here</p>
       <p id="pmood"></p>
       <img id="pimg" />
+<hr style="margin:30px 0;border-color:#333;">
+
+<h2 style="color:#b30059;text-align:center;">Interactive Zone</h2>
+
+<!-- Spinner -->
+<div style="margin-top:20px;">
+  <p><b>Scene Spinner</b> — what should you do?</p>
+  <button onclick="spin()">Spin</button>
+  <p id="spinResult" style="margin-top:10px;"></p>
+</div>
+
+<!-- Click Game -->
+<div style="margin-top:25px;">
+  <p><b>Click Game</b> — how feral are you?</p>
+  <button onclick="clickGame()">CLICK ME</button>
+  <p>Score: <span id="score">0</span></p>
+</div>
+
+<!-- Prompt Generator -->
+<div style="margin-top:25px;">
+  <p><b>Prompt Generator</b></p>
+  <button onclick="genPrompt()">Generate Prompt</button>
+  <p id="prompt"></p>
+</div>
+
+<!-- Moodboard -->
+<div style="margin-top:25px;">
+  <p><b>Moodboard Generator</b></p>
+  <input id="keywords" placeholder="keywords (ex: scenecore red demon)" />
+  <button onclick="genImages()">Generate Images</button>
+  <div id="images" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px;"></div>
+</div>
+
+<!-- Games -->
+<div style="margin-top:25px;">
+  <p><b>Mini Games</b></p>
+  <button onclick="window.open('https://neal.fun','_blank')">Random Web Games</button>
+  <button onclick="window.open('https://itch.io/games/free','_blank')">Free Indie Games</button>
+</div>
     </div>
   </div>
 
   <script>
+    <script>
+let score = 0;
+
+const spinOptions = [
+  "Make a new playlist",
+  "Change your profile",
+  "Post a fit pic",
+  "Go feral",
+  "Drink water",
+  "Disappear for 3 days"
+];
+
+const prompts = [
+  "Make a villain OC",
+  "Redo your profile theme",
+  "Post your comfort character",
+  "Create a fake band",
+  "Make a DNI list",
+  "Write a dramatic bio"
+];
+
+function spin() {
+  spinResult.textContent =
+    spinOptions[Math.floor(Math.random() * spinOptions.length)];
+}
+
+function clickGame() {
+  score++;
+  document.getElementById("score").textContent = score;
+}
+
+function genPrompt() {
+  prompt.textContent =
+    prompts[Math.floor(Math.random() * prompts.length)];
+}
+
+function genImages() {
+  images.innerHTML = "";
+  const q = keywords.value || "scenecore aesthetic";
+  for (let i = 0; i < 4; i++) {
+    const img = document.createElement("img");
+    img.src = `https://source.unsplash.com/300x300/?${encodeURIComponent(q)}`;
+    images.appendChild(img);
+  }
+}
+</script>
     function updateProfile() {
       pname.textContent = name.value || "Your Name";
       phobbies.textContent = hobbies.value || "Your hobbies will appear here";
