@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Scene Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background: #0e0e0e;
+      color: #eee;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: rgba(20,20,20,0.9);
+      border: 2px solid #b30059;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 0 30px rgba(179,0,89,0.4);
+    }
+
+    h1 {
+      color: #b30059;
+      text-align: center;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #111;
+      color: #fff;
+    }
+
+    button {
+      cursor: pointer;
+      background: #b30059;
+      font-weight: bold;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    .preview {
+      margin-top: 20px;
+      text-align: center;
+      border-top: 1px solid #333;
+      padding-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Scene Profile</h1>
+
+    <input id="name" placeholder="Your name" />
+    <textarea id="hobbies" placeholder="Your hobbies"></textarea>
+    <input id="mood" placeholder="Mood (ex: edgy scenecore)" />
+    <input type="file" id="image" accept="image/*" />
+
+    <button onclick="updateProfile()">Update Profile</button>
+    <button onclick="openPlaylist()">Generate Spotify Playlist</button>
+
+    <div class="preview">
+      <h2 id="pname">Your Name</h2>
+      <p id="phobbies">Your hobbies will appear here</p>
+      <p id="pmood"></p>
+      <img id="pimg" />
+    </div>
+  </div>
+
+  <script>
+    function updateProfile() {
+      pname.textContent = name.value || "Your Name";
+      phobbies.textContent = hobbies.value || "Your hobbies will appear here";
+      pmood.textContent = mood.value ? "Mood: " + mood.value : "";
+
+      if (image.files[0]) {
+        pimg.src = URL.createObjectURL(image.files[0]);
+      }
+    }
+
+    function openPlaylist() {
+      if (!mood.value) {
+        alert("Enter a mood first!");
+        return;
+      }
+      window.open(
+        "https://open.spotify.com/search/" + encodeURIComponent(mood.value + " playlist"),
+        "_blank"
+      );
+    }
+  </script>
+</body>
+</html>
